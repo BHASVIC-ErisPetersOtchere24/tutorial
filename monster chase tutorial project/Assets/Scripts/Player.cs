@@ -62,7 +62,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     }
 
     private void PlayerJump() { 
-        if (Input.GetButtonDown("Jump") && isGrounded) {
+        if (Input.GetButton("Jump") && isGrounded) {
             isGrounded = false;
             myBody.AddForce(new Vector2(0f, jumpForce), ForceMode2D.Impulse);
         }
@@ -73,6 +73,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
+        }
+
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(gameObject);
         }
     }
 }
